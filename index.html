@@ -64,10 +64,15 @@
       color: var(--text-body);
     }
 
-    .prose-col a,
-    .layer-card a {
+    /* Ngăn URL dài làm vỡ bố cục Grid trên MacBook & Mobile */
+    a {
       overflow-wrap: anywhere;
       word-break: break-word;
+    }
+
+    /* Đảm bảo các ô Grid luôn co giãn đúng tỉ lệ */
+    .grid > * {
+      min-width: 0;
     }
 
     .prose-col p {
@@ -157,6 +162,13 @@
     .svg-float { animation: svgFloat 3s ease-in-out infinite; }
     .svg-wave { transform-box: fill-box; transform-origin: center; animation: svgPulseWave 2s ease-in-out infinite; }
     .svg-spin { transform-box: fill-box; transform-origin: center; animation: svgSpinSlow 14s linear infinite; }
+
+    /* Tránh lỗi lệch tâm SVG trên Safari */
+    @supports (-webkit-touch-callout: none) {
+      .svg-wave, .svg-spin {
+        animation: none;
+      }
+    }
 
     .ttr-pill {
       display: inline;
